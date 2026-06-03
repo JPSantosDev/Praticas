@@ -27,6 +27,7 @@ fun IdentificacaoCompetidorScreen(){
 
     var campo1 by remember() { mutableStateOf("") }
     var campo2 by remember() { mutableStateOf("") }
+    var campo3 by remember() { mutableStateOf("") }
     val botaoAtivado = (campo1.isNotBlank() && campo2.isNotBlank())
 
 
@@ -42,13 +43,16 @@ fun IdentificacaoCompetidorScreen(){
             Formulario(
                 textValue1 = campo1,
                 textValue2 = campo2,
+                textValue3 = campo3,
                 onConfirmar = {if(campo1.isBlank() || campo2.isBlank()){campo1 = "INSIRA UM VALOR NOS DOIS CAMPOS";campo2 = "INSIRA UM VALOR NOS DOIS CAMPOS"} },
                 onLimpar = { campo1 = ""; campo2 = "" },
                 mudarTexto1 = { campo1 = it },
-                mudarTexto2 = { campo2 = it }
+                mudarTexto2 = { campo2 = it },
+                mudarTexto3 = { campo3 = it }
             )
             InfoCard(
-                nome = "SIGMA",
+                nomeCom = "SIGMA",
+                nomeBre = "SIM+",
                 categoria = "Kotlin"
             )
         }

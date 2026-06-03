@@ -15,10 +15,12 @@ import androidx.compose.ui.tooling.preview.Preview
 fun Formulario(
     textValue1: String,
     textValue2: String,
+    textValue3: String,
     onConfirmar: () -> Unit,
     onLimpar: () -> Unit,
     mudarTexto1: (String) -> Unit,
-    mudarTexto2: (String) -> Unit
+    mudarTexto2: (String) -> Unit,
+    mudarTexto3: (String) -> Unit
 ){
     Column(
         modifier = Modifier.fillMaxWidth(),
@@ -27,11 +29,17 @@ fun Formulario(
         OutlinedTextField(
             value = textValue1,
             onValueChange = mudarTexto1,
-            label = { Text("Nome") }
+            label = { Text("Nome Completo") }
         )
         OutlinedTextField(
             value = textValue2,
             onValueChange = mudarTexto2,
+            label = { Text("Nome Breve") }
+        )
+
+        OutlinedTextField(
+            value = textValue3,
+            onValueChange = mudarTexto3,
             label = { Text("Email") }
         )
         Row(
@@ -46,6 +54,11 @@ fun Formulario(
                 onClick = onLimpar
             ) { Text("Limpar") }
         }
+        InfoCard(
+            nomeCom = textValue1,
+            nomeBre = textValue2,
+            categoria = textValue3
+        )
     }
 }
 
@@ -53,11 +66,13 @@ fun Formulario(
 @Composable
 fun PreviewFormulario(){
     Formulario(
-        textValue1 = "Jean",
-        textValue2 = "sim@gmail.com",
+        textValue1 = "Curso de Desenvolvimento",
+        textValue2 = "DS",
+        textValue3 = "sim@gmail.com",
         onConfirmar = {},
         onLimpar = {},
         mudarTexto1 = {},
-        mudarTexto2 = {}
+        mudarTexto2 = {},
+        mudarTexto3 = {}
     )
 }

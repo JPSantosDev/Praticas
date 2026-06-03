@@ -13,7 +13,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 
 @Composable
-fun InfoCard(nome:String, categoria:String){
+fun InfoCard(nomeCom:String,nomeBre:String, categoria:String){
     Card(
         modifier = Modifier.fillMaxWidth()
     ) {
@@ -21,8 +21,12 @@ fun InfoCard(nome:String, categoria:String){
             modifier = Modifier.padding(16.dp),
         ) {
             Text(
-                text = nome,
-                style = MaterialTheme.typography.titleMedium
+                text = nomeCom,
+                style = MaterialTheme.typography.titleLarge
+            )
+            Text(
+                text = nomeBre,
+                style = MaterialTheme.typography.titleSmall
             )
             Text(
                 text = categoria,
@@ -36,7 +40,9 @@ fun InfoCard(nome:String, categoria:String){
 @Composable
 fun PreviewInfoCard(){
     InfoCard(
-        nome = "Sigma",
-        categoria = "Kotlin"
+        nomeCom = "Sigma",
+        nomeBre = "Dale",
+        categoria = "Kotlin",
+
     )
 }
